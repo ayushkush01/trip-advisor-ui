@@ -1,23 +1,49 @@
-import { Box, Button, Image, Text } from '@chakra-ui/react'
+import { Box, Button, Image, Text, VStack } from '@chakra-ui/react'
 import React from 'react'
 
 const Homeeight = () => {
   return (
-    <Box w="100%" bg="#004f32">
-      <Box w="88%" m="auto" h="600px" display={["inline", "inline", "flex"]} justifyContent="space-between" alignItems="center">
-        <Box p={["20px", "20px", ""]} w={["80%", "70%", "30%"]} m={["auto", "auto", ""]}>
-            <Box>
-                <Image w="50%" m="auto" src="https://static.tacdn.com/img2/travelers_choice/TC_logomark_solid_cream.svg" alt="logo" />
-                <Box>
-                    <Text fontSize="35px" fontWeight="900" color="white">Travellers' Choice Best of the Best</Text>
-                </Box>
-            </Box>
-            <Box mt="15%">
-                <Button p="10px 20px" color="white" rounded="20px" bg="black">See the Winners</Button>
-            </Box>
-        </Box>
-        <Box>
-            <Image h={["", "", "600px"]} src="https://static.tacdn.com/img2/brand/feed/tc_cards_desktop2x.jpeg" alt="img" />
+    <Box w="100%" bg="var(--abee-surface)" mt="40px" pb="50px">
+      <Box
+        w="90%"
+        m="auto"
+        display={["block", "flex"]}
+        justifyContent="space-between"
+        alignItems="center"
+        gap="30px"
+        p="24px"
+        borderRadius="24px"
+        border="1px solid var(--abee-border)"
+        boxShadow="md"
+        bg="linear-gradient(135deg,#fff7e6 0%, #ffffff 70%)"
+      >
+        <VStack align="flex-start" spacing="12px" w={["100%", "45%"]}>
+          <Text fontSize="30px" fontWeight="800">
+            Things to know before you go
+          </Text>
+          <Text color="var(--abee-subtle)" fontSize="md">
+            A quick trust checklist you can reuse for any place: safety notes, peak hours, and how locals navigate quietly.
+          </Text>
+          <Button
+            p="12px 18px"
+            color="var(--abee-text)"
+            rounded="16px"
+            bg="var(--abee-accent)"
+            fontWeight="700"
+            _hover={{ bg: "#ffd472" }}
+          >
+            View the guide
+          </Button>
+        </VStack>
+        <Box w={["100%", "50%"]}>
+          <Image
+            w="100%"
+            borderRadius="18px"
+            h="320px"
+            objectFit="cover"
+            src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80"
+            alt="AreaBee guide"
+          />
         </Box>
       </Box>
     </Box>

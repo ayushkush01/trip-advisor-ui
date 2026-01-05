@@ -1,44 +1,88 @@
-import { Box, Image, Text } from "@chakra-ui/react";
-import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
+import { Box, Tag, TagLabel, Text, VStack, HStack } from "@chakra-ui/react";
 
+function Homefive() {
+  const notes = [
+    {
+      id: 1,
+      title: "Evening walk stayed safe",
+      body: "Lights stay on till late, steady police patrol, families around.",
+      tags: ["Safe", "Family"],
+      person: "Amrita · Bandra"
+    },
+    {
+      id: 2,
+      title: "Budget cafe with calm Wi‑Fi",
+      body: "₹120 filter coffee, sockets by the window, staff okay with laptops.",
+      tags: ["Budget", "Work-friendly"],
+      person: "Danish · Indiranagar"
+    },
+    {
+      id: 3,
+      title: "Good for couples, not loud",
+      body: "Low music, corner tables, no rushed billing. Walkable to the metro.",
+      tags: ["Couple-friendly", "Quiet"],
+      person: "Rhea · Delhi"
+    }
+  ];
 
-function Homefive(){
-
-    const data= [
-        {
-            id: 1,
-            img: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/21/ab/94/ba/2de5214a-d5dc-42d2.jpg?w=400&h=-1&s=1",
-            title: "5 Beautiful hill stations in south India"
-        },
-        {
-            id: 2,
-            img: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/25/c8/20/d4/45276d36-cc36-4a32.jpg?w=400&h=-1&s=1",
-            title: "11 Beautiful places in India that have to be seen to be believed"
-        },
-        {
-            id: 3,
-            img: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/25/c8/2e/9a/2520956e-5665-4e9f.jpg?w=400&h=-1&s=1",
-            title: "Best time to visit Dubai for great weather and deals"
-        }
-    ]
-
-    return <Box bg="#FAF1ED" p="5px 0px" mt="40px" pb="35px">
-            <Box w="85%" m="auto" textAlign="left" mt="40px">
-            <Text fontWeight="600" fontSize='2xl'>More to Explore</Text>
-            <Box display="grid" justifyContent="space-between" gridTemplateColumns="repeat(3, 1fr)" gap="15px" mt="15px">
-                {data && data.map((el)=>{
-                    return <Box bg="white" pb="30px" position="relative" textAlign="center" key={el.id}>
-                        <Image src={el.img} alt="" />
-                        <Text mt="20px" fontWeight="500" fontSize='md'>From Tripadvisor</Text>
-                        <Text fontWeight="500" fontSize='lg'>{el.title}</Text>
-                        <Box p="10px" display="flex" justifyContent="center" alignItems="center" bg="white" rounded="50%" position="absolute" top="10px" right="10px">
-                            <FavoriteBorderIcon />
-                        </Box>
-                    </Box>
-                })}
+  return (
+    <Box bg="var(--abee-surface)" p="5px 0px" mt="50px" pb="40px">
+      <Box w="90%" m="auto" textAlign="left" mt="30px">
+        <Text fontWeight="800" fontSize="26px">
+          What people say
+        </Text>
+        <Text color="var(--abee-subtle)" fontSize="md">
+          Short, human notes instead of long marketing paragraphs.
+        </Text>
+        <Box
+          display="grid"
+          justifyContent="space-between"
+          gridTemplateColumns={["1fr", "repeat(3, 1fr)"]}
+          gap="15px"
+          mt="15px"
+        >
+          {notes.map((note) => (
+            <Box
+              key={note.id}
+              bg="#fff7e6"
+              border="1px solid var(--abee-border)"
+              borderRadius="18px"
+              p="18px"
+              boxShadow="sm"
+            >
+              <VStack align="start" spacing="10px">
+                <HStack justifyContent="space-between" w="100%">
+                  <Text fontWeight="800">{note.title}</Text>
+                  <Text color="#c99111">★</Text>
+                </HStack>
+                <Text fontSize="sm" color="var(--abee-text)">
+                  {note.body}
+                </Text>
+                <HStack spacing="8px" wrap="wrap">
+                  {note.tags.map((tag) => (
+                    <Tag
+                      key={tag}
+                      size="sm"
+                      borderRadius="12px"
+                      bg="var(--abee-surface)"
+                      color="#4a3215"
+                      border="1px solid var(--abee-accent)"
+                      px="8px"
+                    >
+                      <TagLabel fontWeight="700">{tag}</TagLabel>
+                    </Tag>
+                  ))}
+                </HStack>
+                <Text fontSize="xs" color="var(--abee-subtle)">
+                  {note.person}
+                </Text>
+              </VStack>
             </Box>
+          ))}
         </Box>
+      </Box>
     </Box>
+  );
 }
 
 export default Homefive;

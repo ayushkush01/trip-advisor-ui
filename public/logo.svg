@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="abee-amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7d26a"/>
+      <stop offset="100%" stop-color="#f1b837"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="112" height="112" rx="22" fill="#111827"/>
+  <g transform="translate(20 20)">
+    <path d="M40 0 70 18v36L40 72 10 54V18z" fill="url(#abee-amber)" stroke="#f6e7bf" stroke-width="2" />
+    <circle cx="40" cy="36" r="12" fill="#111827" stroke="#f6e7bf" stroke-width="2" />
+    <path d="M40 22c5 0 14 5 14 14s-9 14-14 14" fill="none" stroke="#f6e7bf" stroke-width="2" stroke-linecap="round"/>
+    <path d="M32 46c-6 0-10-5-10-10 0-6 4-10 10-10" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+    <path d="M24 30c-2-6 1-13 6-16" fill="none" stroke="#f6e7bf" stroke-width="2" stroke-linecap="round"/>
+    <path d="M56 30c2-6-1-13-6-16" fill="none" stroke="#f6e7bf" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>
+

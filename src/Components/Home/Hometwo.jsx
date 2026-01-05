@@ -1,64 +1,128 @@
-import { Box, Image, Text } from "@chakra-ui/react";
-import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
+import { Box, Image, Tag, TagLabel, Text, HStack } from "@chakra-ui/react";
 
+function Hometwo() {
+  const data = [
+    {
+      id: 1,
+      img: "https://images.unsplash.com/photo-1505761671935-60b3a7427bad?auto=format&fit=crop&w=600&q=80",
+      name: "The Old Courtyard",
+      area: "Fort, Mumbai",
+      rating: 4.7,
+      tags: ["Safe", "Budget", "Couple-friendly"],
+      context: "Calm cafe lane, great for unhurried chats."
+    },
+    {
+      id: 2,
+      img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80",
+      name: "Palm Walk Promenade",
+      area: "Candolim, Goa",
+      rating: 4.5,
+      tags: ["Safe", "Work-friendly"],
+      context: "Breezy stretch with shaded benches and Wi‑Fi spots."
+    },
+    {
+      id: 3,
+      img: "https://images.unsplash.com/photo-1469796466635-455ede028aca?auto=format&fit=crop&w=600&q=80",
+      name: "Hillside Library Deck",
+      area: "Mussoorie",
+      rating: 4.8,
+      tags: ["Quiet", "Solo-ready", "Safe"],
+      context: "Sunlit reading corner overlooking pines."
+    },
+    {
+      id: 4,
+      img: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=600&q=80",
+      name: "Riverstone Path",
+      area: "Alleppey",
+      rating: 4.4,
+      tags: ["Budget", "Family"],
+      context: "Early-morning walk, gentle crowd, clean banks."
+    },
+    {
+      id: 5,
+      img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80",
+      name: "Civic Greens",
+      area: "Jayanagar, Bengaluru",
+      rating: 4.6,
+      tags: ["Safe", "Work-friendly", "Couple-friendly"],
+      context: "Open lawns, soft lights, no pushy vendors."
+    },
+    {
+      id: 6,
+      img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=80",
+      name: "Terracotta Courtyard",
+      area: "Pondicherry",
+      rating: 4.3,
+      tags: ["Budget", "Quiet"],
+      context: "Courtyard cafes with breezy seating and local art."
+    }
+  ];
 
-function Hometwo(){
+  const renderStars = (value) => "★".repeat(Math.round(value)).padEnd(5, "☆");
 
-    const data= [
-        {
-            id: 1,
-            img: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1b/3d/6b/0d/caption.jpg?w=300&h=300&s=1",
-            title: "Kolkata-Sounds and Sights-Private Full Day City Tour",
-            review: "32",
-            price: "from ₹4,800 per adult"
-        },
-        {
-            id: 2,
-            img: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/c7/d9/ea/caption.jpg?w=300&h=300&s=1",
-            title: "Private Half-Day Kolkata Tour",
-            review: "23",
-            price: "from ₹2,595 per adult"
-        },
-        {
-            id: 3,
-            img: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/8c/36/6b/caption.jpg?w=300&h=300&s=1",
-            title: "One Day Guided Kolkata Local Sightseeing Trip by Cab",
-            review: "5",
-            price: "from ₹6,000 per adult"
-        },
-        {
-            id: 4,
-            img: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/64/42/4f/caption.jpg?w=300&h=300&s=1",
-            title: "Day trip from Kolkata to Bishnupur for Terracotta Temples and Silk",
-            review: "8",
-            price: "from ₹13,496 per adult"
-        }
-    ]
-
-    return <Box w="85%" m="auto" textAlign="left" mt="40px">
-        <Text fontWeight="600" fontSize='2xl'>Ways to tour Kolkata (Calcutta)</Text>
-        <Text fontSize='md'>Book these experiences for a close-up look at Kolkata (Calcutta).</Text>
-        <Box display="grid" justifyContent="space-between" gridTemplateColumns="repeat(4, 1fr)" gap="15px" mt="15px">
-            {data && data.map((el)=>{
-                return <Box position="relative" key={el.id}>
-                    <Image src={el.img} alt="" />
-                    <Text fontWeight="600" fontSize='lg'>{el.title}</Text>
-                    <Box w="90px" display="flex" gap="2px" alignItems="center">
-                        <Box boxSize="12px" bg="green.400" rounded="50%" border="none"></Box>
-                        <Box boxSize="12px" bg="green.400" rounded="50%" border="none"></Box>
-                        <Box boxSize="12px" bg="green.400" rounded="50%" border="none"></Box>
-                        <Box boxSize="12px" bg="green.400" rounded="50%" border="none"></Box>
-                        <Box boxSize="12px" bg="green.400" rounded="50%" border="none"></Box>
-                        <Text fontSize='sm' ml='5px'>{el.review}</Text>
-                    </Box>
-                    <Text fontWeight="500" fontSize='md'>{el.price}</Text>
-                    <Box p="10px" display="flex" justifyContent="center" alignItems="center" bg="white" rounded="50%" position="absolute" top="10px" right="10px">
-                        <FavoriteBorderIcon />
-                    </Box>
-                </Box>
-            })}
-        </Box>
+  return (
+    <Box w="90%" m="auto" textAlign="left" mt="50px">
+      <Text fontWeight="800" fontSize="28px">
+        Trusted spots near you
+      </Text>
+      <Text fontSize="md" color="var(--abee-subtle)" mt="4px">
+        Quick reads. One line of context. Nothing salesy.
+      </Text>
+      <Box
+        display="grid"
+        gridTemplateColumns={["1fr", "1fr 1fr", "repeat(3, 1fr)"]}
+        gap="18px"
+        mt="18px"
+      >
+        {data.map((place) => (
+          <Box
+            key={place.id}
+            bg="var(--abee-surface)"
+            borderRadius="18px"
+            overflow="hidden"
+            border="1px solid var(--abee-border)"
+            boxShadow="sm"
+          >
+            <Image src={place.img} alt={place.name} h="170px" w="100%" objectFit="cover" />
+            <Box p="14px" textAlign="left">
+              <Text fontWeight="800" fontSize="lg">
+                {place.name}
+              </Text>
+              <Text color="var(--abee-subtle)" fontSize="sm">
+                {place.area}
+              </Text>
+              <HStack spacing="8px" mt="10px">
+                <Text fontWeight="700" color="#c99111">
+                  {renderStars(place.rating)}
+                </Text>
+                <Text fontSize="sm" color="var(--abee-subtle)">
+                  {place.rating.toFixed(1)} · trusted
+                </Text>
+              </HStack>
+              <HStack spacing="8px" mt="10px" wrap="wrap">
+                {place.tags.map((tag) => (
+                  <Tag
+                    key={tag}
+                    size="sm"
+                    borderRadius="12px"
+                    bg="#fff7e6"
+                    color="#4a3215"
+                    border="1px solid var(--abee-accent)"
+                    px="8px"
+                  >
+                    <TagLabel fontWeight="700">{tag}</TagLabel>
+                  </Tag>
+                ))}
+              </HStack>
+              <Text mt="10px" fontSize="sm" color="var(--abee-text)">
+                {place.context}
+              </Text>
+            </Box>
+          </Box>
+        ))}
+      </Box>
     </Box>
+  );
 }
 
 export default Hometwo;

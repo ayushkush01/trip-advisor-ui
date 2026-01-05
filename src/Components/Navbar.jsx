@@ -1,64 +1,83 @@
-import { Box, Link, Image, Text, Button  } from "@chakra-ui/react";
-import ModeEditOutlineOutlinedIcon from '@mui/icons-material/ModeEditOutlineOutlined';
-import FavoriteBorderOutlinedIcon from '@mui/icons-material/FavoriteBorderOutlined';
-import NotificationsOutlinedIcon from '@mui/icons-material/NotificationsOutlined';
-import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
-import Signin from "./Signin";
+import { Box, Link, Text, Button, HStack, Badge, Image } from "@chakra-ui/react";
 import { useEffect, useState } from "react";
 
+function Navbar() {
+  const [isscroll, setisscroll] = useState(false);
 
-function Navbar(){
+  function isScrolling() {
+    setisscroll(window.scrollY > 80);
+  }
 
-    const [isscroll, setisscroll] = useState(false);
-    function isScrolling() {
-        if (window.scrollY > 80) {
-            setisscroll(true);
-        } else {
-            setisscroll(false);
-        }
-    }
-    useEffect(() => {
-        window.addEventListener("scroll", isScrolling);
-        return () => {
-        window.removeEventListener("scroll");
-        }
-    }, [])
+  useEffect(() => {
+    window.addEventListener("scroll", isScrolling);
+    return () => {
+      window.removeEventListener("scroll", isScrolling);
+    };
+  }, []);
 
-    
-    const [isAuth, setAuth]= useState(false);
+  return (
+    <Box
+      w="full"
+      boxShadow={isscroll ? "md" : "sm"}
+      position="fixed"
+      bg="var(--abee-surface)"
+      zIndex={2}
+      borderBottom="1px solid var(--abee-border)"
+      p="4px 0px"
+    >
+      <Box
+        h="70px"
+        w="90%"
+        m="auto"
+        display="flex"
+        alignItems="center"
+        justifyContent="space-between"
+      >
+        <Link href="/" display="flex" alignItems="center" gap="10px">
+          <Image src="/logo.svg" alt="AreaBee logo" boxSize="42px" borderRadius="12px" />
+          <Box textAlign="left">
+            <Text fontWeight="800" fontSize="xl" letterSpacing="-0.5px">
+              AreaBee
+            </Text>
+            <Text fontSize="xs" color="var(--abee-subtle)">
+              Local places, honestly shared
+            </Text>
+          </Box>
+        </Link>
 
-    return <Box w="full" boxShadow={ isscroll? 'md' : "sm"} position="fixed" bg="white" zIndex={1}  p="3px 0px">
-            <Box h="60px" w="85%" m="auto" display="flex" alignItems="center" justifyContent="space-between">
-            <Link to="/">
-            <Image boxSize='190px' src="https://static.tacdn.com/img2/brand_refresh/Tripadvisor_lockup_horizontal_secondary_registered.svg" alt="logo" />
-            </Link>
-            <Box display="flex" gap="25px" alignItems="center">
-                <Link display="flex">
-                    <ModeEditOutlineOutlinedIcon />
-                    <Text fontWeight="500" fontSize='md'>Review</Text>
-                </Link>
-                <Link display="flex">
-                    <FavoriteBorderOutlinedIcon />
-                    <Text fontWeight="500" fontSize='md'>Trips</Text>
-                </Link>
-                <Link display="flex">
-                    <NotificationsOutlinedIcon />
-                    <Text fontWeight="500" fontSize='md'>Alerts</Text>
-                </Link>
-                <Link display="flex">
-                    {isAuth ? 
-                    <Button color="black" onClick={()=>{
-                        setAuth(!isAuth);
-                    }}>Sanghamitra</Button> : <Signin />
-                }
-                </Link>
-                <Link display="flex">
-                    <ShoppingCartOutlinedIcon />
-                    <Text fontWeight="500" fontSize='md'>Basket</Text>
-                </Link>
-            </Box>
-        </Box>
+        <HStack spacing="24px" alignItems="center">
+          <Link fontWeight="600" fontSize="md" href="#discover">
+            Discover
+          </Link>
+          <Link fontWeight="600" fontSize="md" href="#map">
+            Map
+          </Link>
+          <Badge
+            colorScheme="yellow"
+            bg="var(--abee-accent)"
+            color="#1f2933"
+            borderRadius="12px"
+            px="12px"
+            py="7px"
+            fontWeight="700"
+          >
+            Calm mode
+          </Badge>
+          <Button
+            variant="outline"
+            borderColor="var(--abee-border)"
+            color="var(--abee-text)"
+            bg="var(--abee-surface)"
+            borderRadius="16px"
+            px="16px"
+            _hover={{ bg: "#fff7e6", borderColor: "var(--abee-accent)" }}
+          >
+            Share your experience
+          </Button>
+        </HStack>
+      </Box>
     </Box>
+  );
 }
 
 export default Navbar;
